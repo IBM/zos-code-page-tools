@@ -1,242 +1,393 @@
-static const unsigned char a2e [256] = {
-/* 00 */ 0x00, 0x01, 0x02, 0x03, 0x37, 0x2d, 0x2e, 0x2f, 
-/* 08 */ 0x16, 0x05, 0x15, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f, 
-/* 10 */ 0x10, 0x11, 0x12, 0x13, 0x3c, 0x3d, 0x32, 0x26, 
-/* 18 */ 0x18, 0x19, 0x3f, 0x27, 0x1c, 0x1d, 0x1e, 0x1f, 
-/* 20 */ 0x40, 0x5a, 0x7f, 0x7b, 0x5b, 0x6c, 0x50, 0x7d, 
-/* 28 */ 0x4d, 0x5d, 0x5c, 0x4e, 0x6b, 0x60, 0x4b, 0x61, 
-/* 30 */ 0xf0, 0xf1, 0xf2, 0xf3, 0xf4, 0xf5, 0xf6, 0xf7, 
-/* 38 */ 0xf8, 0xf9, 0x7a, 0x5e, 0x4c, 0x7e, 0x6e, 0x6f, 
-/* 40 */ 0x7c, 0xc1, 0xc2, 0xc3, 0xc4, 0xc5, 0xc6, 0xc7, 
-/* 48 */ 0xc8, 0xc9, 0xd1, 0xd2, 0xd3, 0xd4, 0xd5, 0xd6, 
-/* 50 */ 0xd7, 0xd8, 0xd9, 0xe2, 0xe3, 0xe4, 0xe5, 0xe6, 
-/* 58 */ 0xe7, 0xe8, 0xe9, 0xad, 0xe0, 0xbd, 0x5f, 0x6d, 
-/* 60 */ 0x79, 0x81, 0x82, 0x83, 0x84, 0x85, 0x86, 0x87, 
-/* 68 */ 0x88, 0x89, 0x91, 0x92, 0x93, 0x94, 0x95, 0x96, 
-/* 70 */ 0x97, 0x98, 0x99, 0xa2, 0xa3, 0xa4, 0xa5, 0xa6, 
-/* 78 */ 0xa7, 0xa8, 0xa9, 0xc0, 0x4f, 0xd0, 0xa1, 0x07, 
-/* 80 */ 0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x06, 0x17, 
-/* 88 */ 0x28, 0x29, 0x2a, 0x2b, 0x2c, 0x09, 0x0a, 0x1b, 
-/* 90 */ 0x30, 0x31, 0x1a, 0x33, 0x34, 0x35, 0x36, 0x08, 
-/* 98 */ 0x38, 0x39, 0x3a, 0x3b, 0x04, 0x14, 0x3e, 0xff, 
-/* a0 */ 0x41, 0xaa, 0x4a, 0xb1, 0x9f, 0xb2, 0x6a, 0xb5, 
-/* a8 */ 0xbb, 0xb4, 0x9a, 0x8a, 0xb0, 0xca, 0xaf, 0xbc, 
-/* b0 */ 0x90, 0x8f, 0xea, 0xfa, 0xbe, 0xa0, 0xb6, 0xb3, 
-/* b8 */ 0x9d, 0xda, 0x9b, 0x8b, 0xb7, 0xb8, 0xb9, 0xab, 
-/* c0 */ 0x64, 0x65, 0x62, 0x66, 0x63, 0x67, 0x9e, 0x68, 
-/* c8 */ 0x74, 0x71, 0x72, 0x73, 0x78, 0x75, 0x76, 0x77, 
-/* d0 */ 0xac, 0x69, 0xed, 0xee, 0xeb, 0xef, 0xec, 0xbf, 
-/* d8 */ 0x80, 0xfd, 0xfe, 0xfb, 0xfc, 0xba, 0xae, 0x59, 
-/* e0 */ 0x44, 0x45, 0x42, 0x46, 0x43, 0x47, 0x9c, 0x48, 
-/* e8 */ 0x54, 0x51, 0x52, 0x53, 0x58, 0x55, 0x56, 0x57, 
-/* f0 */ 0x8c, 0x49, 0xcd, 0xce, 0xcb, 0xcf, 0xcc, 0xe1, 
-/* f8 */ 0x70, 0xdd, 0xde, 0xdb, 0xdc, 0x8d, 0x8e, 0xdf, 
+#ifndef CAT2_H
+#define CAT2_H
 
-};
-static const unsigned char e2a [256] = {
-/* 00 */ 0x00, 0x01, 0x02, 0x03, 0x9c, 0x09, 0x86, 0x7f, 
-/* 08 */ 0x97, 0x8d, 0x8e, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f, 
-/* 10 */ 0x10, 0x11, 0x12, 0x13, 0x9d, 0x0a, 0x08, 0x87, 
-/* 18 */ 0x18, 0x19, 0x92, 0x8f, 0x1c, 0x1d, 0x1e, 0x1f, 
-/* 20 */ 0x80, 0x81, 0x82, 0x83, 0x84, 0x85, 0x17, 0x1b, 
-/* 28 */ 0x88, 0x89, 0x8a, 0x8b, 0x8c, 0x05, 0x06, 0x07, 
-/* 30 */ 0x90, 0x91, 0x16, 0x93, 0x94, 0x95, 0x96, 0x04, 
-/* 38 */ 0x98, 0x99, 0x9a, 0x9b, 0x14, 0x15, 0x9e, 0x1a, 
-/* 40 */ 0x20, 0xa0, 0xe2, 0xe4, 0xe0, 0xe1, 0xe3, 0xe5, 
-/* 48 */ 0xe7, 0xf1, 0xa2, 0x2e, 0x3c, 0x28, 0x2b, 0x7c, 
-/* 50 */ 0x26, 0xe9, 0xea, 0xeb, 0xe8, 0xed, 0xee, 0xef, 
-/* 58 */ 0xec, 0xdf, 0x21, 0x24, 0x2a, 0x29, 0x3b, 0x5e, 
-/* 60 */ 0x2d, 0x2f, 0xc2, 0xc4, 0xc0, 0xc1, 0xc3, 0xc5, 
-/* 68 */ 0xc7, 0xd1, 0xa6, 0x2c, 0x25, 0x5f, 0x3e, 0x3f, 
-/* 70 */ 0xf8, 0xc9, 0xca, 0xcb, 0xc8, 0xcd, 0xce, 0xcf, 
-/* 78 */ 0xcc, 0x60, 0x3a, 0x23, 0x40, 0x27, 0x3d, 0x22, 
-/* 80 */ 0xd8, 0x61, 0x62, 0x63, 0x64, 0x65, 0x66, 0x67, 
-/* 88 */ 0x68, 0x69, 0xab, 0xbb, 0xf0, 0xfd, 0xfe, 0xb1, 
-/* 90 */ 0xb0, 0x6a, 0x6b, 0x6c, 0x6d, 0x6e, 0x6f, 0x70, 
-/* 98 */ 0x71, 0x72, 0xaa, 0xba, 0xe6, 0xb8, 0xc6, 0xa4, 
-/* a0 */ 0xb5, 0x7e, 0x73, 0x74, 0x75, 0x76, 0x77, 0x78, 
-/* a8 */ 0x79, 0x7a, 0xa1, 0xbf, 0xd0, 0x5b, 0xde, 0xae, 
-/* b0 */ 0xac, 0xa3, 0xa5, 0xb7, 0xa9, 0xa7, 0xb6, 0xbc, 
-/* b8 */ 0xbd, 0xbe, 0xdd, 0xa8, 0xaf, 0x5d, 0xb4, 0xd7, 
-/* c0 */ 0x7b, 0x41, 0x42, 0x43, 0x44, 0x45, 0x46, 0x47, 
-/* c8 */ 0x48, 0x49, 0xad, 0xf4, 0xf6, 0xf2, 0xf3, 0xf5, 
-/* d0 */ 0x7d, 0x4a, 0x4b, 0x4c, 0x4d, 0x4e, 0x4f, 0x50, 
-/* d8 */ 0x51, 0x52, 0xb9, 0xfb, 0xfc, 0xf9, 0xfa, 0xff, 
-/* e0 */ 0x5c, 0xf7, 0x53, 0x54, 0x55, 0x56, 0x57, 0x58, 
-/* e8 */ 0x59, 0x5a, 0xb2, 0xd4, 0xd6, 0xd2, 0xd3, 0xd5, 
-/* f0 */ 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 
-/* f8 */ 0x38, 0x39, 0xb3, 0xdb, 0xdc, 0xd9, 0xda, 0x9f, 
+/* Table and decoder API for cat2.  The tables are shared with the cat2 tree
+   (cat2/tables.c) and are static here so the single-file z/OS build stays
+   self-contained. */
 
-};
-static const unsigned char a22e [256] = {
-/* 00 */ 0x00, 0x01, 0x02, 0x03, 0x37, 0x2d, 0x2e, 0x2f, 
-/* 08 */ 0x16, 0x05, 0x15, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f, 
-/* 10 */ 0x10, 0x11, 0x12, 0x13, 0x3c, 0x3d, 0x32, 0x26, 
-/* 18 */ 0x18, 0x19, 0x3f, 0x27, 0x1c, 0x1d, 0x1e, 0x1f, 
-/* 20 */ 0x40, 0x5a, 0x7f, 0x7b, 0x5b, 0x6c, 0x50, 0x7d, 
-/* 28 */ 0x4d, 0x5d, 0x5c, 0x4e, 0x6b, 0x60, 0x4b, 0x61, 
-/* 30 */ 0xf0, 0xf1, 0xf2, 0xf3, 0xf4, 0xf5, 0xf6, 0xf7, 
-/* 38 */ 0xf8, 0xf9, 0x7a, 0x5e, 0x4c, 0x7e, 0x6e, 0x6f, 
-/* 40 */ 0x7c, 0xc1, 0xc2, 0xc3, 0xc4, 0xc5, 0xc6, 0xc7, 
-/* 48 */ 0xc8, 0xc9, 0xd1, 0xd2, 0xd3, 0xd4, 0xd5, 0xd6, 
-/* 50 */ 0xd7, 0xd8, 0xd9, 0xe2, 0xe3, 0xe4, 0xe5, 0xe6, 
-/* 58 */ 0xe7, 0xe8, 0xe9, 0xad, 0xe0, 0xbd, 0x5f, 0x6d, 
-/* 60 */ 0x79, 0x81, 0x82, 0x83, 0x84, 0x85, 0x86, 0x87, 
-/* 68 */ 0x88, 0x89, 0x91, 0x92, 0x93, 0x94, 0x95, 0x96, 
-/* 70 */ 0x97, 0x98, 0x99, 0xa2, 0xa3, 0xa4, 0xa5, 0xa6, 
-/* 78 */ 0xa7, 0xa8, 0xa9, 0xc0, 0x4f, 0xd0, 0xa1, 0x07, 
-/* 80 */ 0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x06, 0x17, 
-/* 88 */ 0x28, 0x29, 0x2a, 0x2b, 0x2c, 0x09, 0x0a, 0x1b, 
-/* 90 */ 0x30, 0x31, 0x1a, 0x33, 0x34, 0x35, 0x36, 0x08, 
-/* 98 */ 0x38, 0x39, 0x3a, 0x3b, 0x04, 0x14, 0x3e, 0xff, 
-/* a0 */ 0x41, 0xaa, 0x4a, 0xb1, 0x9f, 0xb2, 0x6a, 0xb5, 
-/* a8 */ 0xbb, 0xb4, 0x9a, 0x8a, 0xb0, 0xca, 0xaf, 0xbc, 
-/* b0 */ 0x90, 0x8f, 0xea, 0xfa, 0xbe, 0xa0, 0xb6, 0xb3, 
-/* b8 */ 0x9d, 0xda, 0x9b, 0x8b, 0xb7, 0xb8, 0xb9, 0xab, 
-/* c0 */ 0x64, 0x65, 0x62, 0x66, 0x63, 0x67, 0x9e, 0x68, 
-/* c8 */ 0x74, 0x71, 0x72, 0x73, 0x78, 0x75, 0x76, 0x77, 
-/* d0 */ 0xac, 0x69, 0xed, 0xee, 0xeb, 0xef, 0xec, 0xbf, 
-/* d8 */ 0x80, 0xfd, 0xfe, 0xfb, 0xfc, 0xba, 0xae, 0x59, 
-/* e0 */ 0x44, 0x45, 0x42, 0x46, 0x43, 0x47, 0x9c, 0x48, 
-/* e8 */ 0x54, 0x51, 0x52, 0x53, 0x58, 0x55, 0x56, 0x57, 
-/* f0 */ 0x8c, 0x49, 0xcd, 0xce, 0xcb, 0xcf, 0xcc, 0xe1, 
-/* f8 */ 0x70, 0xdd, 0xde, 0xdb, 0xdc, 0x8d, 0x8e, 0xdf, 
+#include <stddef.h>
+#include <stdio.h>
 
-};
-static const unsigned char e22a [256] = {
-/* 00 */ 0x00, 0x01, 0x02, 0x03, 0x9c, 0x09, 0x86, 0x7f, 
-/* 08 */ 0x97, 0x8d, 0x8e, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f, 
-/* 10 */ 0x10, 0x11, 0x12, 0x13, 0x9d, 0x0a, 0x08, 0x87, 
-/* 18 */ 0x18, 0x19, 0x92, 0x8f, 0x1c, 0x1d, 0x1e, 0x1f, 
-/* 20 */ 0x80, 0x81, 0x82, 0x83, 0x84, 0x85, 0x17, 0x1b, 
-/* 28 */ 0x88, 0x89, 0x8a, 0x8b, 0x8c, 0x05, 0x06, 0x07, 
-/* 30 */ 0x90, 0x91, 0x16, 0x93, 0x94, 0x95, 0x96, 0x04, 
-/* 38 */ 0x98, 0x99, 0x9a, 0x9b, 0x14, 0x15, 0x9e, 0x1a, 
-/* 40 */ 0x20, 0xa0, 0xe2, 0xe4, 0xe0, 0xe1, 0xe3, 0xe5, 
-/* 48 */ 0xe7, 0xf1, 0xa2, 0x2e, 0x3c, 0x28, 0x2b, 0x7c, 
-/* 50 */ 0x26, 0xe9, 0xea, 0xeb, 0xe8, 0xed, 0xee, 0xef, 
-/* 58 */ 0xec, 0xdf, 0x21, 0x24, 0x2a, 0x29, 0x3b, 0x5e, 
-/* 60 */ 0x2d, 0x2f, 0xc2, 0xc4, 0xc0, 0xc1, 0xc3, 0xc5, 
-/* 68 */ 0xc7, 0xd1, 0xa6, 0x2c, 0x25, 0x5f, 0x3e, 0x3f, 
-/* 70 */ 0xf8, 0xc9, 0xca, 0xcb, 0xc8, 0xcd, 0xce, 0xcf, 
-/* 78 */ 0xcc, 0x60, 0x3a, 0x23, 0x40, 0x27, 0x3d, 0x22, 
-/* 80 */ 0xd8, 0x61, 0x62, 0x63, 0x64, 0x65, 0x66, 0x67, 
-/* 88 */ 0x68, 0x69, 0xab, 0xbb, 0xf0, 0xfd, 0xfe, 0xb1, 
-/* 90 */ 0xb0, 0x6a, 0x6b, 0x6c, 0x6d, 0x6e, 0x6f, 0x70, 
-/* 98 */ 0x71, 0x72, 0xaa, 0xba, 0xe6, 0xb8, 0xc6, 0xa4, 
-/* a0 */ 0xb5, 0x7e, 0x73, 0x74, 0x75, 0x76, 0x77, 0x78, 
-/* a8 */ 0x79, 0x7a, 0xa1, 0xbf, 0xd0, 0x5b, 0xde, 0xae, 
-/* b0 */ 0xac, 0xa3, 0xa5, 0xb7, 0xa9, 0xa7, 0xb6, 0xbc, 
-/* b8 */ 0xbd, 0xbe, 0xdd, 0xa8, 0xaf, 0x5d, 0xb4, 0xd7, 
-/* c0 */ 0x7b, 0x41, 0x42, 0x43, 0x44, 0x45, 0x46, 0x47, 
-/* c8 */ 0x48, 0x49, 0xad, 0xf4, 0xf6, 0xf2, 0xf3, 0xf5, 
-/* d0 */ 0x7d, 0x4a, 0x4b, 0x4c, 0x4d, 0x4e, 0x4f, 0x50, 
-/* d8 */ 0x51, 0x52, 0xb9, 0xfb, 0xfc, 0xf9, 0xfa, 0xff, 
-/* e0 */ 0x5c, 0xf7, 0x53, 0x54, 0x55, 0x56, 0x57, 0x58, 
-/* e8 */ 0x59, 0x5a, 0xb2, 0xd4, 0xd6, 0xd2, 0xd3, 0xd5, 
-/* f0 */ 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 
-/* f8 */ 0x38, 0x39, 0xb3, 0xdb, 0xdc, 0xd9, 0xda, 0x9f, 
+#ifdef __cplusplus
+extern "C" {
+#endif
 
+typedef enum {
+    CAT2_OUT_ASCII = 0,
+    CAT2_OUT_EBCDIC = 1
+} cat2_output_mode_t;
+
+typedef enum {
+    CAT2_ENC_UNKNOWN = 0,
+    CAT2_ENC_ASCII,
+    CAT2_ENC_EBCDIC,
+    CAT2_ENC_UTF8,
+    CAT2_ENC_DOUBLE_ASCII,
+    CAT2_ENC_DOUBLE_EBCDIC,
+    CAT2_ENC_BINARY
+} cat2_encoding_t;
+
+typedef struct {
+    size_t total_bytes;
+    size_t ascii_bytes;
+    size_t ebcdic_bytes;
+    size_t utf8_bytes;
+    size_t double_ascii_bytes;
+    size_t double_ebcdic_bytes;
+    size_t invalid_bytes;
+    size_t lines_processed;
+    cat2_encoding_t dominant_encoding;
+    double confidence;
+} cat2_detect_stats_t;
+
+typedef struct {
+    cat2_output_mode_t out_mode;
+    int out_fd;
+    int raw_fd;
+    size_t buffer_size;
+} cat2_options_t;
+
+/* Initialize default options */
+void cat2_options_init(cat2_options_t *opts);
+
+/* Process an open file descriptor, streaming converted output to opts->out_fd */
+int cat2_process_fd(int fd, const cat2_options_t *opts, cat2_detect_stats_t *stats);
+
+/* Process a named file */
+int cat2_process_file(const char *path, const cat2_options_t *opts, cat2_detect_stats_t *stats);
+
+/* Convert in-memory buffer to a dynamically allocated string buffer. The result
+   is NUL terminated and never contains a NUL byte: bytes the detected codepage
+   cannot represent become '.'. An empty input succeeds and yields an empty
+   string (non-NULL). Free the result with free(). */
+int cat2_convert_buffer(const unsigned char *src, size_t src_len,
+                        unsigned char **out_buf, size_t *out_len,
+                        const cat2_options_t *opts, cat2_detect_stats_t *stats);
+
+/* Detect encoding distribution for a file */
+int cat2_detect_file(const char *path, cat2_detect_stats_t *stats);
+
+/* Detect encoding distribution for an in-memory buffer */
+int cat2_detect_buffer(const unsigned char *buf, size_t len, cat2_detect_stats_t *stats);
+
+/* Convert encoding enum to human readable string */
+const char* cat2_encoding_name(cat2_encoding_t enc);
+
+/* Translation tables (static: include this header from one translation unit). */
+/*
+ * Translation tables for IBM-1047 and its double-converted variants.
+ *
+ * cat2_a2e / cat2_e2a are the ISO-8859-1 <-> IBM-1047 conversion pair and the
+ * single source of truth for the byte mappings. cat2_e2a[cat2_a2e[b]] == b for
+ * every byte. Two deliberate deviations from the IBM table keep terminal output
+ * useful: 0x15 (NL) converts to 0x0A, and Latin-1 0x85 maps to 0x25 so that
+ * 0x85 -> 0x25 -> 0x85 survives.
+ *
+ * The print_* tables map a raw byte to the character cat2 shows for it, or to 0
+ * when the byte has no ASCII representation. 0 is not a terminator: the decoder
+ * replaces it with '.' and keeps the line in the same codepage.
+ *
+ *   print_ascii    = display(raw)                       ASCII input
+ *   print_ebcdic   = display(e2a(raw))                  IBM-1047 input
+ *   print_ascii2   = display(e2a(e2a(raw)))             ASCII, converted a2e twice
+ *   print_ebcdic2  = display(e2a(a2e(a2e(raw))))        EBCDIC, converted e2a twice
+ *
+ * display() keeps printable ASCII, the standard whitespace controls and ESC, so
+ * ANSI sequences survive. print_ascii2 and print_ebcdic2 are compositions rather
+ * than hand-written tables: that is what makes double-converted input decodable.
+ */
+
+/* ISO-8859-1 to IBM-1047 EBCDIC */
+static const unsigned char cat2_a2e[256] = {
+    0   , 0x01, 0x02, 0x03, '7' , '-' , '.' , '/' ,
+    0x16, 0x05, 0x15, '\v', '\f', '\r', 0x0e, 0x0f,
+    0x10, 0x11, 0x12, 0x13, '<' , '=' , '2' , '&' ,
+    0x18, 0x19, '?' , '\'', 0x1c, 0x1d, 0x1e, 0x1f,
+    '@' , 'Z' , 0x7f, '{' , '[' , 'l' , 'P' , '}' ,
+    'M' , ']' , '\\', 'N' , 'k' , '`' , 'K' , 'a' ,
+    0xf0, 0xf1, 0xf2, 0xf3, 0xf4, 0xf5, 0xf6, 0xf7,
+    0xf8, 0xf9, 'z' , '^' , 'L' , '~' , 'n' , 'o' ,
+    '|' , 0xc1, 0xc2, 0xc3, 0xc4, 0xc5, 0xc6, 0xc7,
+    0xc8, 0xc9, 0xd1, 0xd2, 0xd3, 0xd4, 0xd5, 0xd6,
+    0xd7, 0xd8, 0xd9, 0xe2, 0xe3, 0xe4, 0xe5, 0xe6,
+    0xe7, 0xe8, 0xe9, 0xad, 0xe0, 0xbd, '_' , 'm' ,
+    'y' , 0x81, 0x82, 0x83, 0x84, 0x85, 0x86, 0x87,
+    0x88, 0x89, 0x91, 0x92, 0x93, 0x94, 0x95, 0x96,
+    0x97, 0x98, 0x99, 0xa2, 0xa3, 0xa4, 0xa5, 0xa6,
+    0xa7, 0xa8, 0xa9, 0xc0, 'O' , 0xd0, 0xa1, '\a',
+    ' ' , '!' , '"' , '#' , '$' , '%' , 0x06, 0x17,
+    '(' , ')' , '*' , '+' , ',' , '\t', '\n', '\x1b',
+    '0' , '1' , 0x1a, '3' , '4' , '5' , '6' , '\b',
+    '8' , '9' , ':' , ';' , 0x04, 0x14, '>' , 0xff,
+    'A' , 0xaa, 'J' , 0xb1, 0x9f, 0xb2, 'j' , 0xb5,
+    0xbb, 0xb4, 0x9a, 0x8a, 0xb0, 0xca, 0xaf, 0xbc,
+    0x90, 0x8f, 0xea, 0xfa, 0xbe, 0xa0, 0xb6, 0xb3,
+    0x9d, 0xda, 0x9b, 0x8b, 0xb7, 0xb8, 0xb9, 0xab,
+    'd' , 'e' , 'b' , 'f' , 'c' , 'g' , 0x9e, 'h' ,
+    't' , 'q' , 'r' , 's' , 'x' , 'u' , 'v' , 'w' ,
+    0xac, 'i' , 0xed, 0xee, 0xeb, 0xef, 0xec, 0xbf,
+    0x80, 0xfd, 0xfe, 0xfb, 0xfc, 0xba, 0xae, 'Y' ,
+    'D' , 'E' , 'B' , 'F' , 'C' , 'G' , 0x9c, 'H' ,
+    'T' , 'Q' , 'R' , 'S' , 'X' , 'U' , 'V' , 'W' ,
+    0x8c, 'I' , 0xcd, 0xce, 0xcb, 0xcf, 0xcc, 0xe1,
+    'p' , 0xdd, 0xde, 0xdb, 0xdc, 0x8d, 0x8e, 0xdf
 };
-static const unsigned char print_ascii [256] = {
-/* 00 */ 0,    0,    0,    0,    0,    0,    0,    '\a', 
-/* 08 */ '\b', '\t', '\n', '\v', '\f', '\r', 0,    0,    
-/* 10 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* 18 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* 20 */ ' ',  '!',  '\"', '#',  '$',  '%',  '&',  '\'', 
-/* 28 */ '(',  ')',  '*',  '+',  ',',  '-',  '.',  '/',  
-/* 30 */ '0',  '1',  '2',  '3',  '4',  '5',  '6',  '7',  
-/* 38 */ '8',  '9',  ':',  ';',  '<',  '=',  '>',  '\?', 
-/* 40 */ '@',  'A',  'B',  'C',  'D',  'E',  'F',  'G',  
-/* 48 */ 'H',  'I',  'J',  'K',  'L',  'M',  'N',  'O',  
-/* 50 */ 'P',  'Q',  'R',  'S',  'T',  'U',  'V',  'W',  
-/* 58 */ 'X',  'Y',  'Z',  '[',  '\\', ']',  '^',  '_',  
-/* 60 */ '`',  'a',  'b',  'c',  'd',  'e',  'f',  'g',  
-/* 68 */ 'h',  'i',  'j',  'k',  'l',  'm',  'n',  'o',  
-/* 70 */ 'p',  'q',  'r',  's',  't',  'u',  'v',  'w',  
-/* 78 */ 'x',  'y',  'z',  '{',  '|',  '}',  '~',  0,    
-/* 80 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* 88 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* 90 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* 98 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* a0 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* a8 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* b0 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* b8 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* c0 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* c8 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* d0 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* d8 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* e0 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* e8 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* f0 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* f8 */ 0,    0,    0,    0,    0,    0,    0,    0,    
+
+/* IBM-1047 EBCDIC to ISO-8859-1 */
+static const unsigned char cat2_e2a[256] = {
+    0   , 0x01, 0x02, 0x03, 0x9c, '\t', 0x86, 0x7f,
+    0x97, 0x8d, 0x8e, '\v', '\f', '\r', 0x0e, 0x0f,
+    0x10, 0x11, 0x12, 0x13, 0x9d, '\n', '\b', 0x87,
+    0x18, 0x19, 0x92, 0x8f, 0x1c, 0x1d, 0x1e, 0x1f,
+    0x80, 0x81, 0x82, 0x83, 0x84, 0x85, 0x17, '\x1b',
+    0x88, 0x89, 0x8a, 0x8b, 0x8c, 0x05, 0x06, '\a',
+    0x90, 0x91, 0x16, 0x93, 0x94, 0x95, 0x96, 0x04,
+    0x98, 0x99, 0x9a, 0x9b, 0x14, 0x15, 0x9e, 0x1a,
+    ' ' , 0xa0, 0xe2, 0xe4, 0xe0, 0xe1, 0xe3, 0xe5,
+    0xe7, 0xf1, 0xa2, '.' , '<' , '(' , '+' , '|' ,
+    '&' , 0xe9, 0xea, 0xeb, 0xe8, 0xed, 0xee, 0xef,
+    0xec, 0xdf, '!' , '$' , '*' , ')' , ';' , '^' ,
+    '-' , '/' , 0xc2, 0xc4, 0xc0, 0xc1, 0xc3, 0xc5,
+    0xc7, 0xd1, 0xa6, ',' , '%' , '_' , '>' , '?' ,
+    0xf8, 0xc9, 0xca, 0xcb, 0xc8, 0xcd, 0xce, 0xcf,
+    0xcc, '`' , ':' , '#' , '@' , '\'', '=' , '"' ,
+    0xd8, 'a' , 'b' , 'c' , 'd' , 'e' , 'f' , 'g' ,
+    'h' , 'i' , 0xab, 0xbb, 0xf0, 0xfd, 0xfe, 0xb1,
+    0xb0, 'j' , 'k' , 'l' , 'm' , 'n' , 'o' , 'p' ,
+    'q' , 'r' , 0xaa, 0xba, 0xe6, 0xb8, 0xc6, 0xa4,
+    0xb5, '~' , 's' , 't' , 'u' , 'v' , 'w' , 'x' ,
+    'y' , 'z' , 0xa1, 0xbf, 0xd0, '[' , 0xde, 0xae,
+    0xac, 0xa3, 0xa5, 0xb7, 0xa9, 0xa7, 0xb6, 0xbc,
+    0xbd, 0xbe, 0xdd, 0xa8, 0xaf, ']' , 0xb4, 0xd7,
+    '{' , 'A' , 'B' , 'C' , 'D' , 'E' , 'F' , 'G' ,
+    'H' , 'I' , 0xad, 0xf4, 0xf6, 0xf2, 0xf3, 0xf5,
+    '}' , 'J' , 'K' , 'L' , 'M' , 'N' , 'O' , 'P' ,
+    'Q' , 'R' , 0xb9, 0xfb, 0xfc, 0xf9, 0xfa, 0xff,
+    '\\', 0xf7, 'S' , 'T' , 'U' , 'V' , 'W' , 'X' ,
+    'Y' , 'Z' , 0xb2, 0xd4, 0xd6, 0xd2, 0xd3, 0xd5,
+    '0' , '1' , '2' , '3' , '4' , '5' , '6' , '7' ,
+    '8' , '9' , 0xb3, 0xdb, 0xdc, 0xd9, 0xda, 0x9f
 };
-static const unsigned char print_ebcdic [256] = {
-/* 00 */ 0,    0,    0,    0,    0,    '\t', 0,    0,    
-/* 08 */ 0,    0,    0,    '\v', '\f', '\r', 0,    0,    
-/* 10 */ 0,    0,    0,    0,    0,    '\n', '\b', 0,    
-/* 18 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* 20 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* 28 */ 0,    0,    0,    0,    0,    0,    0,    '\a', 
-/* 30 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* 38 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* 40 */ ' ',  0,    0,    0,    0,    0,    0,    0,    
-/* 48 */ 0,    0,    0,    '.',  '<',  '(',  '+',  '|',  
-/* 50 */ '&',  0,    0,    0,    0,    0,    0,    0,    
-/* 58 */ 0,    0,    '!',  '$',  '*',  ')',  ';',  '^',  
-/* 60 */ '-',  '/',  0,    0,    0,    0,    0,    0,    
-/* 68 */ 0,    0,    0,    ',',  '%',  '_',  '>',  '\?', 
-/* 70 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* 78 */ 0,    '`',  ':',  '#',  '@',  '\'', '=',  '\"', 
-/* 80 */ 0,    'a',  'b',  'c',  'd',  'e',  'f',  'g',  
-/* 88 */ 'h',  'i',  0,    0,    0,    0,    0,    0,    
-/* 90 */ 0,    'j',  'k',  'l',  'm',  'n',  'o',  'p',  
-/* 98 */ 'q',  'r',  0,    0,    0,    0,    0,    0,    
-/* a0 */ 0,    '~',  's',  't',  'u',  'v',  'w',  'x',  
-/* a8 */ 'y',  'z',  0,    0,    0,    '[',  0,    0,    
-/* b0 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* b8 */ 0,    0,    0,    0,    0,    ']',  0,    0,    
-/* c0 */ '{',  'A',  'B',  'C',  'D',  'E',  'F',  'G',  
-/* c8 */ 'H',  'I',  0,    0,    0,    0,    0,    0,    
-/* d0 */ '}',  'J',  'K',  'L',  'M',  'N',  'O',  'P',  
-/* d8 */ 'Q',  'R',  0,    0,    0,    0,    0,    0,    
-/* e0 */ '\\', 0,    'S',  'T',  'U',  'V',  'W',  'X',  
-/* e8 */ 'Y',  'Z',  0,    0,    0,    0,    0,    0,    
-/* f0 */ '0',  '1',  '2',  '3',  '4',  '5',  '6',  '7',  
-/* f8 */ '8',  '9',  0,    0,    0,    0,    0,    0,    
+
+/* ASCII printable output table */
+static const unsigned char cat2_print_ascii[256] = {
+    0   , 0   , 0   , 0   , 0   , 0   , 0   , '\a',
+    '\b', '\t', '\n', '\v', '\f', '\r', 0   , 0   ,
+    0   , 0   , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , 0   , 0   , '\x1b', 0   , 0   , 0   , 0   ,
+    ' ' , '!' , '"' , '#' , '$' , '%' , '&' , '\'',
+    '(' , ')' , '*' , '+' , ',' , '-' , '.' , '/' ,
+    '0' , '1' , '2' , '3' , '4' , '5' , '6' , '7' ,
+    '8' , '9' , ':' , ';' , '<' , '=' , '>' , '?' ,
+    '@' , 'A' , 'B' , 'C' , 'D' , 'E' , 'F' , 'G' ,
+    'H' , 'I' , 'J' , 'K' , 'L' , 'M' , 'N' , 'O' ,
+    'P' , 'Q' , 'R' , 'S' , 'T' , 'U' , 'V' , 'W' ,
+    'X' , 'Y' , 'Z' , '[' , '\\', ']' , '^' , '_' ,
+    '`' , 'a' , 'b' , 'c' , 'd' , 'e' , 'f' , 'g' ,
+    'h' , 'i' , 'j' , 'k' , 'l' , 'm' , 'n' , 'o' ,
+    'p' , 'q' , 'r' , 's' , 't' , 'u' , 'v' , 'w' ,
+    'x' , 'y' , 'z' , '{' , '|' , '}' , '~' , 0   ,
+    0   , 0   , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , 0   , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , 0   , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , 0   , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , 0   , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , 0   , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , 0   , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , 0   , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , 0   , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , 0   , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , 0   , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , 0   , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , 0   , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , 0   , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , 0   , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , 0   , 0   , 0   , 0   , 0   , 0   , 0   
 };
-static const unsigned char print_invalid [256] = {
-/* 00 */ '.',  '.',  '.',  '.',  '.',  0,    '.',  0,    
-/* 08 */ 0,    0,    0,    0,    0,    0,    '.',  '.',  
-/* 10 */ '.',  '.',  '.',  '.',  '.',  0,    0,    '.',  
-/* 18 */ '.',  '.',  '.',  '.',  '.',  '.',  '.',  '.',  
-/* 20 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* 28 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* 30 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* 38 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* 40 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* 48 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* 50 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* 58 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* 60 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* 68 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* 70 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* 78 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* 80 */ '.',  0,    0,    0,    0,    0,    0,    0,    
-/* 88 */ 0,    0,    '.',  '.',  '.',  '.',  '.',  '.',  
-/* 90 */ '.',  0,    0,    0,    0,    0,    0,    0,    
-/* 98 */ 0,    0,    '.',  '.',  '.',  '.',  '.',  '.',  
-/* a0 */ '.',  0,    0,    0,    0,    0,    0,    0,    
-/* a8 */ 0,    0,    '.',  '.',  '.',  0,    '.',  '.',  
-/* b0 */ '.',  '.',  '.',  '.',  '.',  '.',  '.',  '.',  
-/* b8 */ '.',  '.',  '.',  '.',  '.',  0,    '.',  '.',  
-/* c0 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* c8 */ 0,    0,    '.',  '.',  '.',  '.',  '.',  '.',  
-/* d0 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* d8 */ 0,    0,    '.',  '.',  '.',  '.',  '.',  '.',  
-/* e0 */ 0,    '.',  0,    0,    0,    0,    0,    0,    
-/* e8 */ 0,    0,    '.',  '.',  '.',  '.',  '.',  '.',  
-/* f0 */ 0,    0,    0,    0,    0,    0,    0,    0,    
-/* f8 */ 0,    0,    '.',  '.',  '.',  '.',  '.',  '.',  
+
+/* EBCDIC printable output table (maps input EBCDIC to ASCII printable) */
+static const unsigned char cat2_print_ebcdic[256] = {
+    0   , 0   , 0   , 0   , 0   , '\t', 0   , 0   ,
+    0   , 0   , 0   , '\v', '\f', '\r', 0   , 0   ,
+    0   , 0   , 0   , 0   , 0   , '\n', '\b', 0   ,
+    0   , 0   , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , 0   , 0   , 0   , 0   , '\n', 0   , '\x1b',
+    0   , 0   , 0   , 0   , 0   , 0   , 0   , '\a',
+    0   , 0   , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , 0   , 0   , 0   , 0   , 0   , 0   , 0   ,
+    ' ' , 0   , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , 0   , 0   , '.' , '<' , '(' , '+' , '|' ,
+    '&' , 0   , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , 0   , '!' , '$' , '*' , ')' , ';' , '^' ,
+    '-' , '/' , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , 0   , 0   , ',' , '%' , '_' , '>' , '?' ,
+    0   , 0   , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , '`' , ':' , '#' , '@' , '\'', '=' , '"' ,
+    0   , 'a' , 'b' , 'c' , 'd' , 'e' , 'f' , 'g' ,
+    'h' , 'i' , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , 'j' , 'k' , 'l' , 'm' , 'n' , 'o' , 'p' ,
+    'q' , 'r' , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , '~' , 's' , 't' , 'u' , 'v' , 'w' , 'x' ,
+    'y' , 'z' , 0   , 0   , 0   , '[' , 0   , 0   ,
+    0   , 0   , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , 0   , 0   , 0   , 0   , ']' , 0   , 0   ,
+    '{' , 'A' , 'B' , 'C' , 'D' , 'E' , 'F' , 'G' ,
+    'H' , 'I' , 0   , 0   , 0   , 0   , 0   , 0   ,
+    '}' , 'J' , 'K' , 'L' , 'M' , 'N' , 'O' , 'P' ,
+    'Q' , 'R' , 0   , 0   , 0   , 0   , 0   , 0   ,
+    '\\', 0   , 'S' , 'T' , 'U' , 'V' , 'W' , 'X' ,
+    'Y' , 'Z' , 0   , 0   , 0   , 0   , 0   , 0   ,
+    '0' , '1' , '2' , '3' , '4' , '5' , '6' , '7' ,
+    '8' , '9' , 0   , 0   , 0   , 0   , 0   , 0   
 };
+
+/* Double-converted ASCII (a2e) printable output table */
+static const unsigned char cat2_print_ascii2[256] = {
+    0   , 0   , 0   , 0   , 0   , 0   , 'f' , '"' ,
+    'p' , 0   , 0   , '\v', '\f', '\r', 0   , 0   ,
+    0   , 0   , 0   , 0   , 0   , 0   , 0   , 'g' ,
+    0   , 0   , 'k' , 0   , 0   , 0   , 0   , 0   ,
+    0   , 'a' , 'b' , 'c' , 'd' , 'e' , 0   , 0   ,
+    'h' , 'i' , 0   , 0   , 0   , '\t', 0   , 0   ,
+    0   , 'j' , '\b', 'l' , 'm' , 'n' , 'o' , 0   ,
+    'q' , 'r' , 0   , 0   , 0   , '\n', 0   , 0   ,
+    0   , 0   , 'S' , 'U' , '\\', 0   , 'T' , 'V' ,
+    'X' , '1' , 's' , 0   , 0   , 0   , 0   , '@' ,
+    0   , 'Z' , 0   , 0   , 'Y' , 0   , 0   , 0   ,
+    0   , 0   , 0   , 0   , 0   , 0   , 0   , ';' ,
+    0   , '\a', 'B' , 'D' , '{' , 'A' , 'C' , 'E' ,
+    'G' , 'J' , 'w' , 0   , 0   , '^' , 0   , 0   ,
+    '8' , 'I' , 0   , 0   , 'H' , 0   , 0   , 0   ,
+    0   , '-' , 0   , 0   , ' ' , '\x1b', 0   , 0   ,
+    'Q' , '/' , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , 0   , 0   , 0   , '0' , 0   , 0   , 0   ,
+    0   , 0   , ',' , '%' , '_' , '>' , '?' , 0   ,
+    0   , 0   , 0   , 0   , 'W' , 0   , 'F' , 'u' ,
+    0   , '=' , 0   , 0   , 0   , 0   , 0   , 0   ,
+    '`' , ':' , '~' , 0   , '}' , '$' , 0   , 0   ,
+    0   , 't' , 'v' , 0   , 'z' , 'x' , 0   , 0   ,
+    ']' , 0   , 0   , 'y' , 0   , ')' , 0   , 'P' ,
+    '#' , 0   , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , 0   , '[' , '4' , '6' , '2' , '3' , '5' ,
+    '\'', 0   , '.' , '<' , '(' , '+' , '|' , '&' ,
+    0   , 0   , 0   , 0   , 0   , '9' , 0   , 0   ,
+    '*' , '7' , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , '!' , 0   , 'M' , 'O' , 'K' , 'L' , 'N' ,
+    0   , 0   , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , 0   , 0   , 0   , 0   , 'R' , 0   , 0   
+};
+
+/* Double-converted EBCDIC (e22a) printable output table */
+static const unsigned char cat2_print_ebcdic2[256] = {
+    0   , 0   , 0   , 0   , '7' , '-' , '.' , '/' ,
+    0   , 0   , 0   , '\v', '\f', '\r', 0   , 0   ,
+    0   , 0   , 0   , 0   , '<' , '=' , '2' , '&' ,
+    0   , 0   , '?' , '\'', 0   , 0   , 0   , 0   ,
+    '@' , 'Z' , 0   , '{' , '[' , 'l' , 'P' , '}' ,
+    'M' , ']' , '\\', 'N' , 'k' , '`' , 'K' , 'a' ,
+    0   , 0   , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , 0   , 'z' , '^' , 'L' , '~' , 'n' , 'o' ,
+    '|' , 0   , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , 0   , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , 0   , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , 0   , 0   , 0   , 0   , 0   , '_' , 'm' ,
+    'y' , 0   , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , 0   , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , 0   , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , 0   , 0   , 0   , 'O' , 0   , 0   , '\a',
+    ' ' , '!' , '"' , '#' , '$' , '%' , 0   , 0   ,
+    '(' , ')' , '*' , '+' , ',' , '\t', '\n', '\x1b',
+    '0' , '1' , 0   , '3' , '4' , '5' , '6' , '\b',
+    '8' , '9' , ':' , ';' , 0   , 0   , '>' , 0   ,
+    'A' , 0   , 'J' , 0   , 0   , 0   , 'j' , 0   ,
+    0   , 0   , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , 0   , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , 0   , 0   , 0   , 0   , 0   , 0   , 0   ,
+    'd' , 'e' , 'b' , 'f' , 'c' , 'g' , 0   , 'h' ,
+    't' , 'q' , 'r' , 's' , 'x' , 'u' , 'v' , 'w' ,
+    0   , 'i' , 0   , 0   , 0   , 0   , 0   , 0   ,
+    0   , 0   , 0   , 0   , 0   , 0   , 0   , 'Y' ,
+    'D' , 'E' , 'B' , 'F' , 'C' , 'G' , 0   , 'H' ,
+    'T' , 'Q' , 'R' , 'S' , 'X' , 'U' , 'V' , 'W' ,
+    0   , 'I' , 0   , 0   , 0   , 0   , 0   , 0   ,
+    'p' , 0   , 0   , 0   , 0   , 0   , 0   , 0   
+};
+
+/* Invalid byte fallback. Keep the ASCII and EBCDIC line boundaries so a binary
+   prefix does not consume the text that follows it. */
+static const unsigned char cat2_print_invalid[256] = {
+    '.',  '.',  '.',  '.',  '.',  0,    '.',  0,    
+    0,    0,    '\n',  0,    0,    0,    '.',  '.',
+    '.',  '.',  '.',  '.',  '.',  '\n',  0,    '.',
+    '.',  '.',  '.',  '.',  '.',  '.',  '.',  '.',
+    0,    0,    0,    0,    0,    0,    '\n',  0,
+    0,    0,    0,    0,    0,    0,    0,    0,    
+    0,    0,    0,    0,    0,    0,    0,    0,    
+    0,    0,    0,    0,    0,    0,    0,    0,    
+    0,    0,    0,    0,    0,    0,    0,    0,    
+    0,    0,    0,    0,    0,    0,    0,    0,    
+    0,    0,    0,    0,    0,    0,    0,    0,    
+    0,    0,    0,    0,    0,    0,    0,    0,    
+    0,    0,    0,    0,    0,    0,    0,    0,    
+    0,    0,    0,    0,    0,    0,    0,    0,    
+    0,    0,    0,    0,    0,    0,    0,    0,    
+    0,    0,    0,    0,    0,    0,    0,    0,    
+    '.',  0,    0,    0,    0,    0,    0,    0,    
+    0,    0,    '.',  '.',  '.',  '.',  '.',  '.',  
+    '.',  0,    0,    0,    0,    0,    0,    0,    
+    0,    0,    '.',  '.',  '.',  '.',  '.',  '.',  
+    '.',  0,    0,    0,    0,    0,    0,    0,    
+    0,    0,    '.',  '.',  '.',  0,    '.',  '.',  
+    '.',  '.',  '.',  '.',  '.',  '.',  '.',  '.',  
+    '.',  '.',  '.',  '.',  '.',  0,    '.',  '.',  
+    0,    0,    0,    0,    0,    0,    0,    0,    
+    0,    0,    '.',  '.',  '.',  '.',  '.',  '.',  
+    0,    0,    0,    0,    0,    0,    0,    0,    
+    0,    0,    '.',  '.',  '.',  '.',  '.',  '.',  
+    0,    '.',  0,    0,    0,    0,    0,    0,    
+    0,    0,    '.',  '.',  '.',  '.',  '.',  '.',  
+    0,    0,    0,    0,    0,    0,    0,    0,    
+    0,    0,    '.',  '.',  '.',  '.',  '.',  '.'
+};
+
+/* Character preference scoring for tie-breaking */
+static const unsigned char cat2_preference[256] = {
+    0,    0,    0,    0,    0,    0,    0,    1, 
+    1,    4,    4,    1,    1,    4,    0,    0, 
+    0,    0,    0,    0,    0,    0,    0,    0, 
+    0,    0,    0,    0,    0,    0,    0,    0, 
+    4,    2,    2,    2,    2,    2,    2,    2, 
+    2,    2,    2,    2,    2,    2,    2,    2, 
+    3,    3,    3,    3,    3,    3,    3,    3, 
+    3,    3,    2,    2,    2,    2,    2,    2, 
+    2,    5,    5,    5,    5,    5,    5,    5, 
+    5,    5,    5,    5,    5,    5,    5,    5, 
+    5,    5,    5,    5,    5,    5,    5,    5, 
+    5,    5,    5,    2,    2,    2,    2,    2, 
+    2,    5,    5,    5,    5,    5,    5,    5, 
+    5,    5,    5,    5,    5,    5,    5,    5, 
+    5,    5,    5,    5,    5,    5,    5,    5, 
+    5,    5,    5,    2,    2,    2,    2,    0, 
+    0,    0,    0,    0,    0,    0,    0,    0, 
+    0,    0,    0,    0,    0,    0,    0,    0, 
+    0,    0,    0,    0,    0,    0,    0,    0, 
+    0,    0,    0,    0,    0,    0,    0,    0, 
+    0,    0,    0,    0,    0,    0,    0,    0, 
+    0,    0,    0,    0,    0,    0,    0,    0, 
+    0,    0,    0,    0,    0,    0,    0,    0, 
+    0,    0,    0,    0,    0,    0,    0,    0, 
+    0,    0,    0,    0,    0,    0,    0,    0, 
+    0,    0,    0,    0,    0,    0,    0,    0, 
+    0,    0,    0,    0,    0,    0,    0,    0, 
+    0,    0,    0,    0,    0,    0,    0,    0, 
+    0,    0,    0,    0,    0,    0,    0,    0, 
+    0,    0,    0,    0,    0,    0,    0,    0, 
+    0,    0,    0,    0,    0,    0,    0,    0, 
+    0,    0,    0,    0,    0,    0,    0,    0
+};
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* CAT2_H */

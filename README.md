@@ -9,7 +9,7 @@ Tools:
 | ---- | ------- |
 | `tagfile` | Detect file content and set the z/OS file tag (CCSID) accordingly |
 | `utf8-verify` | Verify well-formed UTF-8; optionally escape multibyte characters to ASCII |
-| `cat2` | Display mixed EBCDIC + ASCII input as readable text |
+| `cat2` | Display mixed EBCDIC / ASCII / UTF-8 input as readable text |
 | `aeconv` | Convert files in-place between ASCII (CCSID 819) and EBCDIC (CCSID 1047) |
 
 Common CCSIDs used here:
@@ -171,8 +171,10 @@ cat2 < inputfile
 some-process | cat2
 ```
 
-Tries each line as ASCII and EBCDIC and prints the most readable form.
-Useful when a log mixes both encodings.
+Ranks ASCII, EBCDIC (IBM-1047), UTF-8, double-converted ASCII, double-converted
+EBCDIC, and a binary fallback for each line, then prints the most readable form.
+Useful when a log mixes encodings. A line keeps its chosen codepage to the end,
+unrepresentable bytes become `.`, and ANSI escape sequences pass through.
 
 ```text
 -o [logfile]  save raw input to [logfile] (appended, created 0644)
